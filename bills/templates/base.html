@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans leading-relaxed flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-blue-600 shadow-md">
+        <div class="container mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center">
+            <a href="{% url 'bill_list' %}" class="text-white text-2xl font-bold tracking-wide hover:text-gray-200 transition">
+                💼 Bill Management
+            </a>
+            {% if user.is_authenticated %}
+                <div class="mt-2 sm:mt-0 space-x-4 text-sm">
+                    <a href="{% url 'dashboard' %}" class="text-white hover:text-gray-200 transition">📊 Dashboard</a>
+                    <a href="{% url 'bill_list' %}" class="text-white hover:text-gray-200 transition">📋 Bills</a>
+                    {% if user.userprofile.role in 'admin biller' %}
+                        <a href="{% url 'bill_create' %}" class="text-white hover:text-gray-200 transition">➕ Create Bill</a>
+                    {% endif %}
+                    <a href="{% url 'login' %}" class="text-white hover:text-gray-200 transition">🚪 Logout</a>
+                </div>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 flex-grow">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer (Sticky to bottom) -->
+    <footer class="bg-gray-800 text-gray-300 text-center py-4">
+        &copy; {{ now.year }} Bill Management System. All rights reserved.
+    </footer>
+
+</body>
+</html>

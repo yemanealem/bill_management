@@ -1,0 +1,43 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto py-12 px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Total Bills -->
+        <div class="bg-gradient-to-r from-blue-500 to-blue-700 text-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition duration-300 ease-in-out">
+            <h3 class="text-lg font-semibold mb-2">Total Bills</h3>
+            <p class="text-4xl font-bold">{{ total_bills }}</p>
+        </div>
+
+        <!-- Total Paid -->
+        <div class="bg-gradient-to-r from-green-500 to-green-700 text-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition duration-300 ease-in-out">
+            <h3 class="text-lg font-semibold mb-2">Total Paid</h3>
+            <p class="text-4xl font-bold">{{ total_paid }}</p>
+        </div>
+
+        <!-- Total Overdue -->
+        <div class="bg-gradient-to-r from-red-500 to-red-700 text-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition duration-300 ease-in-out">
+            <h3 class="text-lg font-semibold mb-2">Total Overdue</h3>
+            <p class="text-4xl font-bold">{{ total_overdue }}</p>
+        </div>
+    </div>
+
+    <!-- Optional: Summary Section -->
+    <div class="mt-10 bg-white rounded-2xl shadow-md p-6">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">Summary</h2>
+        <p class="text-gray-600 leading-relaxed">
+            Keep track of your billing activities with real-time updates. Monitor all paid and overdue bills efficiently.
+        </p>
+    </div>
+</div>
+{% endblock %}
+{% comment %} {% extends 'base.html' %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold mb-4">Dashboard</h2>
+    <p><strong>Total Bills:</strong> {{ total_bills }}</p>
+    <p><strong>Total Paid:</strong> {{ total_paid }}</p>
+    <p><strong>Total Overdue:</strong> {{ total_overdue }}</p>
+</div>
+{% endblock %} {% endcomment %}
